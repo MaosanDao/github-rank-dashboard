@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GitHub 飙升榜晨报</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <p class="eyebrow">GitHub Morning Radar</p>
+      <h1>GitHub 飙升榜晨报</h1>
+      <p class="subtitle">每天早上手动刷新，快速浏览最近一周值得关注的开源项目。</p>
+    </div>
+    <div class="header-actions">
+      <button id="refreshButton" class="primary-button" type="button">刷新榜单</button>
+      <button id="exportButton" class="secondary-button" type="button">导出 Markdown</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="control-panel" aria-label="榜单筛选">
+      <label>
+        榜单
+        <select id="boardSelect">
+          <option value="new-week" selected>近 7 天新项目飙升榜</option>
+          <option value="active-week">近 7 天高星活跃榜</option>
+          <option value="new-month">近 30 天新项目榜</option>
+          <option value="most-starred">全站高星榜</option>
+        </select>
+      </label>
+      <label>
+        语言
+        <select id="languageSelect">
+          <option value="">全部语言</option>
+          <option value="python">Python</option>
+          <option value="typescript">TypeScript</option>
+          <option value="javascript">JavaScript</option>
+          <option value="go">Go</option>
+          <option value="rust">Rust</option>
+          <option value="java">Java</option>
+          <option value="c++">C++</option>
+        </select>
+      </label>
+      <label>
+        数量
+        <select id="limitSelect">
+          <option value="10">Top 10</option>
+          <option value="20" selected>Top 20</option>
+          <option value="25">Top 25</option>
+        </select>
+      </label>
+      <label>
+        关键词
+        <input id="keywordInput" type="search" placeholder="可选，如 ai、agent、database" />
+      </label>
+    </section>
+
+    <section class="summary-grid" aria-label="概览">
+      <article>
+        <span>项目数</span>
+        <strong id="totalCount">-</strong>
+      </article>
+      <article>
+        <span>本周新增星标</span>
+        <strong id="weeklyStars">-</strong>
+      </article>
+      <article>
+        <span>主流语言</span>
+        <strong id="topLanguage">-</strong>
+      </article>
+      <article>
+        <span>更新时间</span>
+        <strong id="updatedAt">-</strong>
+      </article>
+    </section>
+
+    <section class="status-bar" id="statusBar" role="status">
+      点击“刷新榜单”获取最新数据。数据来自 GitHub 官方 Search API。
+    </section>
+
+    <section class="repo-list" id="repoList" aria-label="仓库列表"></section>
+  </main>
+
+  <template id="repoTemplate">
+    <article class="repo-card">
+      <div class="repo-rank"></div>
+      <div class="repo-content">
+        <div class="repo-title-row">
+          <a class="repo-name" target="_blank" rel="noreferrer"></a>
+          <span class="repo-language"></span>
+        </div>
+        <p class="repo-description"></p>
+        <div class="repo-meta">
+          <span class="weekly-star"></span>
+          <span class="total-star"></span>
+          <span class="fork-count"></span>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <script src="./app.js"></script>
+</body>
+</html>
